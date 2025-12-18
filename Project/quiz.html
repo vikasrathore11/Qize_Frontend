@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Page</title>
+</head>
+<body>
+
+<h2>Welcome to Quiz</h2>
+
+<form id="quizForm">
+
+    <!-- Quiz 1 -->
+    <h3>Quiz 1</h3>
+    <p>Q1: Java kis type ki language hai?</p>
+    <input type="radio" name="q1" value="OOP" required> OOP<br>
+    <input type="radio" name="q1" value="Procedural"> Procedural<br><br>
+
+    <!-- Quiz 2 -->
+    <h3>Quiz 2</h3>
+    <p>Q2: Spring Boot kis liye use hota hai?</p>
+    <input type="radio" name="q2" value="Web" required> Web Development<br>
+    <input type="radio" name="q2" value="Game"> Game Development<br><br>
+
+    <button type="submit">Submit Quiz</button>
+</form>
+
+<p id="msg"></p>
+
+<script>
+document.getElementById("quizForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const quizData = {
+        answer1: document.querySelector('input[name="q1"]:checked').value,
+        answer2: document.querySelector('input[name="q2"]:checked').value
+    };
+
+    fetch("http://localhost:8080/api/quiz", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(quizData)
+    })
+    .then(res => res.text())
+    .then(data => {
+        document.getElementById("msg").innerText = data;
+    })
+    .catch(err => console.error(err));
+});
+</script>
+
+</body>
+</html>

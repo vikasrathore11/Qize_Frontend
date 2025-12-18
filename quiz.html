@@ -35,7 +35,7 @@ document.getElementById("quizForm").addEventListener("submit", function(e) {
         answer2: document.querySelector('input[name="q2"]:checked').value
     };
 
-    fetch("http://localhost:8080/api/quiz", {
+    fetch("https://quiz-fullstack-app.onrender.com/api/quiz", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

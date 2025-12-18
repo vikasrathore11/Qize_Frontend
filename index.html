@@ -33,7 +33,7 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
         password: document.getElementById("password").value
     };
 
-    fetch("http://localhost:8080/api/login", {
+    fetch("https://quiz-fullstack-app.onrender.com/api/login", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
